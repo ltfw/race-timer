@@ -1,0 +1,182 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* mulai dari atas, bukan tengah */
+    min-height: 100vh;
+    background-color: #e0f7fa;
+    margin: 0;
+    text-align: center;
+    /* overflow: hidden; => HAPUS supaya bisa scroll */
+}
+
+.container {
+    padding: 20px;
+    border: 2px solid #a7d9ef;
+    border-radius: 15px;
+    background-color: #ffffff;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    color: #007bff;
+    margin-bottom: 15px;
+}
+
+.timer {
+    font-size: 3.5em;
+    margin: 20px 0 30px 0;
+    font-weight: bold;
+    color: #333;
+    min-width: 200px;
+}
+
+.track-container {
+    width: 100%;
+    padding: 10px 0;
+    margin-bottom: 30px;
+    position: relative;
+    min-height: 250px;
+    background-color: #f8f8f8;
+    border-radius: 8px;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.finish-line {
+    position: absolute;
+    top: 0;
+    right: 80px;
+    bottom: 0;
+    width: 5px;
+    background: repeating-linear-gradient(
+        45deg,
+        #333,
+        #333 5px,
+        #fff 5px,
+        #fff 10px
+    );
+    z-index: 1;
+}
+
+.racer-lane {
+    display: flex;
+    align-items: center;
+    height: 50px;
+    border-bottom: 1px dotted #e0e0e0;
+    position: relative;
+}
+
+.racer-lane:last-child {
+    border-bottom: none;
+}
+
+.racer {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    left: 0;
+    white-space: nowrap;
+    transform: translateX(-100%);
+    z-index: 2;
+}
+
+.emoji {
+    font-size: 2.5em;
+    margin-right: 10px;
+}
+
+.racer-name {
+    font-size: 1em;
+    font-weight: bold;
+    color: #555;
+}
+
+/* Tombol */
+.controls {
+    margin-top: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.controls button {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    max-width: 220px;
+}
+
+#start-btn {
+    background-color: #28a745;
+    color: white;
+}
+#start-btn:hover {
+    background-color: #218838;
+}
+
+#reset-btn {
+    background-color: #007bff;
+    color: white;
+}
+#reset-btn:hover {
+    background-color: #0056b3;
+}
+
+.name-controls {
+    margin-top: 25px;
+    width: 100%;
+    text-align: center;
+}
+
+#name-input {
+    width: 100%;
+    max-width: 500px;
+    padding: 8px;
+    font-size: 1em;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+#set-names-btn {
+    background-color: #ff9800;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+#set-names-btn:hover {
+    background-color: #e68900;
+}
+
+#winner-display {
+    margin-top: 25px;
+    font-size: 2em;
+    font-weight: bold;
+    color: #ffc107;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Efek animasi pemenang */
+@keyframes winner-bounce {
+    0%   { transform: scale(1) translateY(0); }
+    25%  { transform: scale(1.2) translateY(-10px); }
+    50%  { transform: scale(1) translateY(0); }
+    75%  { transform: scale(1.2) translateY(-10px); }
+    100% { transform: scale(1) translateY(0); }
+}
+
+.winner {
+    animation: winner-bounce 1s ease-in-out 2;
+}

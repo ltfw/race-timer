@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Race Timer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Emoji Race</h1>
+        <div class="timer">00:00:00</div>
+
+        <div class="track-container">
+            <div class="finish-line"></div>
+        </div>
+
+        <div class="controls">
+            <button id="start-btn">Mulai Balapan!</button>
+            <button id="reset-btn">Reset</button>
+        </div>
+
+        <div class="name-controls">
+            <textarea id="name-input" rows="3" placeholder="Masukkan nama peserta (pisahkan dengan koma, max 10)"></textarea>
+            <button id="set-names-btn">Set Peserta</button>
+        </div>
+
+        <div id="winner-display"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
